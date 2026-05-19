@@ -15,11 +15,16 @@ echo "  RTX 3080 Edition"
 echo "==================================${NC}"
 echo ""
 
-# Load environment
+# Load environment and export variables properly
 if [ -f .env ]; then
     echo "Loading environment..."
+    set -a
     source .env
+    set +a
 fi
+
+# Disable tcmalloc to avoid CUDA compilation issues
+export LD_PRELOAD=""
 
 # Check private key
 if [ -z "$PRIVATE_KEY" ] || [ "$PRIVATE_KEY" = "your_private_key_here" ]; then

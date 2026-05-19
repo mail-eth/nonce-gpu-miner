@@ -49,14 +49,16 @@ fi
 # Install Python dependencies
 echo ""
 echo -e "${BLUE}[4/8] Installing Python dependencies...${NC}"
-apt-get install -y python3 python3-pip python3-dev build-essential
+apt-get install -y python3 python3-pip python3-dev build-essential nano
 pip3 install --upgrade pip
-echo -e "${GREEN}✓ Python tools installed${NC}"
+echo -e "${GREEN}✓ Python tools installed (nano included)${NC}"
 
 # Install Python packages
 echo ""
 echo -e "${BLUE}[5/8] Installing Python packages...${NC}"
-pip3 install web3 pycuda numpy eth-account hexbytes
+echo "Installing compatible versions..."
+pip3 install 'numpy<2' web3 eth-account hexbytes
+pip3 install pycuda
 echo -e "${GREEN}✓ Python packages installed${NC}"
 
 # Setup environment
